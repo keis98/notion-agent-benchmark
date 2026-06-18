@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notion Clone</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="app-title">📝 Notion Clone</h1>
+            </div>
+            <div class="header-right">
+                <button id="themeToggle" class="theme-toggle" title="Dark/Light mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Editor -->
+        <div class="editor-container">
+            <div class="editor-sidebar">
+                <div class="sidebar-section">
+                    <h3>📄 ページ</h3>
+                    <div class="page-list">
+                        <div class="page-item active" data-page-id="default">
+                            <span class="page-icon">📝</span>
+                            <span class="page-name">Untitled</span>
+                        </div>
+                    </div>
+                    <button class="btn-new-page" id="newPageBtn">+ 新しいページ</button>
+                </div>
+            </div>
+
+            <div class="editor-main">
+                <div class="document-header">
+                    <input type="text" class="document-title" id="documentTitle" placeholder="Untitled" value="Untitled">
+                </div>
+
+                <div class="blocks-container" id="blocksContainer">
+                    <!-- Blocks will be added here dynamically -->
+                </div>
+
+                <!-- Add block button -->
+                <button class="btn-add-block" id="addBlockBtn">
+                    <span class="add-icon">+</span> Add a block
+                </button>
+            </div>
+        </div>
+
+        <!-- Slash Commands Menu -->
+        <div class="slash-menu hidden" id="slashMenu">
+            <div class="slash-menu-content">
+                <div class="slash-menu-group">
+                    <div class="slash-menu-group-title">Text</div>
+                    <div class="slash-menu-item" data-command="text">
+                        <span class="item-icon">T</span>
+                        <div class="item-info">
+                            <span class="item-name">Text</span>
+                            <span class="item-desc">Just start typing</span>
+                        </div>
+                    </div>
+                    <div class="slash-menu-item" data-command="heading1">
+                        <span class="item-icon">H1</span>
+                        <div class="item-info">
+                            <span class="item-name">Heading 1</span>
+                            <span class="item-desc">Big section heading</span>
+                        </div>
+                    </div>
+                    <div class="slash-menu-item" data-command="heading2">
+                        <span class="item-icon">H2</span>
+                        <div class="item-info">
+                            <span class="item-name">Heading 2</span>
+                            <span class="item-desc">Medium section heading</span>
+                        </div>
+                    </div>
+                    <div class="slash-menu-item" data-command="heading3">
+                        <span class="item-icon">H3</span>
+                        <div class="item-info">
+                            <span class="item-name">Heading 3</span>
+                            <span class="item-desc">Small section heading</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slash-menu-group">
+                    <div class="slash-menu-group-title">List</div>
+                    <div class="slash-menu-item" data-command="bulletList">
+                        <span class="item-icon">•</span>
+                        <div class="item-info">
+                            <span class="item-name">Bullet List</span>
+                            <span class="item-desc">Unordered list</span>
+                        </div>
+                    </div>
+                    <div class="slash-menu-item" data-command="numberedList">
+                        <span class="item-icon">1</span>
+                        <div class="item-info">
+                            <span class="item-name">Numbered List</span>
+                            <span class="item-desc">Ordered list</span>
+                        </div>
+                    </div>
+                    <div class="slash-menu-item" data-command="todoList">
+                        <span class="item-icon">☑</span>
+                        <div class="item-info">
+                            <span class="item-name">To-do List</span>
+                            <span class="item-desc">Checklist</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slash-menu-group">
+                    <div class="slash-menu-group-title">Database</div>
+                    <div class="slash-menu-item" data-command="table">
+                        <span class="item-icon">▦</span>
+                        <div class="item-info">
+                            <span class="item-name">Table</span>
+                            <span class="item-desc">Full-featured table</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slash-menu-group">
+                    <div class="slash-menu-group-title">Other</div>
+                    <div class="slash-menu-item" data-command="quote">
+                        <span class="item-icon">❝</span>
+                        <div class="item-info">
+                            <span class="item-name">Quote</span>
+                            <span class="item-desc">Blockquote</span>
+                        </div>
+                    </div>
+                    <div class="slash-menu-item" data-command="code">
+                        <span class="item-icon">{'}'}</span>
+                        <div class="item-info">
+                            <span class="item-name">Code</span>
+                            <span class="item-desc">Code block</span>
+                        </div>
+                    </div>
+                    <div class="slash-menu-item" data-command="divider">
+                        <span class="item-icon">−</span>
+                        <div class="item-info">
+                            <span class="item-name">Divider</span>
+                            <span class="item-desc">Horizontal line</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
